@@ -1,0 +1,38 @@
+services:
+  web:
+    image: odoo:17.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./config:/etc/odoo
+      - ./data:/var/lib/odoo
+      - ./logs:/etc/odoo-logs
+      - ./addons:/mnt/extra-addons
+      # Si deseas usar el código fuente de GitHub para el núcleo, descomenta la siguiente línea:
+      # - ./odoo-source:/usr/lib/python3/dist-packages/odoo
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo_password
+    networks:
+      - odoo-network
+
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo_password
+      - POSTGRES_USER=odoo
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - odoo-network
+
+networks:
+  odoo-network:
+    driver: bridge
+
+volumes:
+  db_data:

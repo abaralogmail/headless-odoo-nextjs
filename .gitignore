@@ -1,0 +1,26 @@
+# Credenciales (SÚPER IMPORTANTE)
+.env
+.env.local
+.env.*.local
+
+# Datos y Logs de Odoo (Pesados y Sensibles)
+backend/data/
+backend/logs/
+backend/odoo-source/
+
+# Dependencias
+node_modules/
+frontend/node_modules/
+backend/.venv/
+__pycache__/
+
+# Compilación y caché
+.next/
+frontend/.next/
+*.pyc
+.DS_Store
+
+# Otros
+.python-version
+uv.lock
+pnpm-lock.yaml
